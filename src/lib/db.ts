@@ -1,7 +1,10 @@
 import Database from "better-sqlite3";
 import path from "path";
 
-const DB_PATH = path.join(process.cwd(), "data", "snapmeta.db");
+const DB_PATH =
+  process.env.NODE_ENV === "production"
+    ? path.join("/tmp", "snapmeta.db")
+    : path.join(process.cwd(), "data", "snapmeta.db");
 
 let db: Database.Database | null = null;
 
